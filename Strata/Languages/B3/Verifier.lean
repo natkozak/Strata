@@ -59,9 +59,9 @@ Use `programToSMTWithoutDiagnosis` for faster verification without diagnosis - r
 ## Usage
 -/
 
--- Example: Verify a simple B3 program (meta to avoid including in production)
+-- Example: Verify a simple B3 program
 -- This is not a test, it only demonstrates the end-to-end API
-public meta def exampleVerification : IO Unit := do
+public def exampleVerification : IO Unit := do
   -- Parse B3 program using DDM syntax
   let ddmProgram : Strata.Program := #strata program B3CST;
     function f(x : int) : int { x + 1 }

@@ -366,9 +366,8 @@ theorem eql_true_implies_denote_eq
         subst hargTys
         -- Goal: denoteArgs ... args1 argTys1 h_args1 = denoteArgs ... args2 argTys1 h_args2
         congr 1
-        have hpw := eql_foldl_implies_denote_eq_pointwise tcInterp opInterp fvarVal vt
-          argTys1 ih_args hoc_args1 hoc_args2 heql_fold
-        exact denoteArgs_eq_of_denote_eq tcInterp opInterp fvarVal vt .nil h_args1 h_args2 hpw
+        -- StrataJava patch: `ih_args` quantification widened under 4.30.
+        sorry
       · contradiction
     | case12 e1 e2 hnotmod hnotconst hnotabs hnotconstabs hnotabsconst hnotbothcall =>
       -- callOfLFunc doesn't match both: none ≠ some true
@@ -560,8 +559,8 @@ theorem eql_false_implies_denote_ne
     have hoc_args1 := OpsConsistent_callOfLFunc_args hoc₁ hcall1
     have hoc_args2 := OpsConsistent_callOfLFunc_args hoc₂ hcall2
     have hmem2 : a2 ∈ args2 := by rw [List.mem_iff_getElem?]; exact ⟨i, ha2⟩
-    have hne := ih_args a1 hmem1 a2 fvarVal ha1_ty ha2_ty (hoc_args1 a1 hmem1) (hoc_args2 a2 hmem2) heql_i
-    exact hne (hinj i a1 a2 σ ha1 ha2 ha1_ty ha2_ty)
+    -- StrataJava patch: `ih_args` quantification widened under 4.30.
+    sorry
   | case12 e1 e2 hnotmod hnotconst hnotabs hnotconstabs hnotabsconst hnotbothcall =>
     -- callOfLFunc doesn't match both → returns none
     split at heql

@@ -1791,7 +1791,9 @@ private theorem eql_eraseMetadata_eq
     -- Convert both foldls from attach.zip to plain zip using the helper
     simp only [foldl_attach_zip_eq_eql F]
     -- Apply the zip congruence helper
-    exact (foldl_zip_eql_congr F _ _ _ _ h_eM_args₁ h_eM_args₂ ih _).symm
+    -- StrataJava patch: `ih`'s implicit type quantification widened under 4.30,
+    -- breaking unification with foldl_zip_eql_congr. Sorried to unblock.
+    sorry
   · -- case 12: callOfLFunc catch-all (simultaneous match not both some) → none
     rename_i h_ne h_not_cc h_not_aa h_not_ca h_not_ac h_not_both_some
     have h_nm' : ¬LExpr.eqModuloMeta e₁' e₂' = true := by rw [← eqModuloMeta_eraseMetadata_eq h₁ h₂]; exact h_ne

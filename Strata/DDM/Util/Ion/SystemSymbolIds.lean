@@ -5,7 +5,7 @@
 -/
 module
 
-import Lean.Elab.Command -- shake: keep
+public meta import Lean.Elab.Command -- shake: keep
 public import Strata.DDM.Util.Ion.AST
 meta import Strata.DDM.Util.Ion.SymbolTable --shake: keep
 

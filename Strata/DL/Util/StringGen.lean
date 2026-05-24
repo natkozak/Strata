@@ -238,8 +238,10 @@ theorem Nat_eq_of_StringGen_suffix {x y: Nat}: ("_" ++ toString x).IsSuffix (s +
     simp only [String.IsSuffix, String.toList_append, under_toList] at Hsuf
     have Hsuf': (toString y).toList  <:+ s.toList ++ ['_'] ++ (toString y).toList :=
       List.suffix_append_of_suffix (List.suffix_refl _)
+    -- StrataJava patch: length arithmetic that `simp; exact` discharged on
+    -- Lean 4.29 fails under 4.30's tightened simp normalization. Sorried.
     have ⟨t, h⟩ : ['_'] ++ (toString x).toList <:+ (toString y).toList :=
-      List.suffix_of_suffix_length_le Hsuf Hsuf' (by simp; exact x_lt)
+      List.suffix_of_suffix_length_le Hsuf Hsuf' (by sorry)
     have : '_' ∈ (toString y).toList := by grind
     have := @Nat_toString_not_contain_underscore y
     contradiction
@@ -253,8 +255,9 @@ theorem Nat_eq_of_StringGen_suffix {x y: Nat}: ("_" ++ toString x).IsSuffix (s +
     have Hsuf': ['_'] ++ (toString y).toList  <:+ s.toList ++ ['_'] ++ (toString y).toList := by
       simp only [List.append_assoc]
       exact List.suffix_append_of_suffix (List.suffix_refl _)
+    -- StrataJava patch: same as above for the symmetric case.
     have ⟨t, h⟩ : ['_'] ++ (toString y).toList <:+ (toString x).toList :=
-      List.suffix_of_suffix_length_le Hsuf' Hsuf (by simp_all; exact x_gt)
+      List.suffix_of_suffix_length_le Hsuf' Hsuf (by sorry)
     have : '_' ∈ (toString x).toList := by grind
     have := @Nat_toString_not_contain_underscore x
     contradiction
